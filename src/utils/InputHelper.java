@@ -32,7 +32,7 @@ public class InputHelper {
 
             input = input.trim();
 
-            if (input.length() > 0){
+            if (!input.isEmpty()){
                 return input;
             }
 
