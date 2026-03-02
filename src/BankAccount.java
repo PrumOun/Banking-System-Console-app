@@ -26,4 +26,8 @@ public class BankAccount {
                 "\nAccount Holder: " + accountHolderName +
                 "\nBalance: " + balance;
     }
+
+    public void deposit(double amount){
+
+    }
 }

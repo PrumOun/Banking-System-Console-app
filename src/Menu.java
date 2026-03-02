@@ -14,7 +14,7 @@ public class Menu {
         int choice;
         do{
             showMenu();
-            choice = InputHelper.readInt("Choose an Option: ");
+            choice = InputHelper.readChoice("Choose an Option: ", 0, 5);
             switch (choice){
                 case 1:
                     createAccount();
