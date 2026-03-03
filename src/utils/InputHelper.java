@@ -43,7 +43,7 @@ public class InputHelper {
     public static double readPositiveDouble(String message){
         while (true){
             try {
-                System.out.println(message);
+                System.out.print(message);
                 double value = Double.parseDouble(scanner.nextLine().trim());
                 if (value <= 0){
                     System.out.println("Amount must be greater than 0.");

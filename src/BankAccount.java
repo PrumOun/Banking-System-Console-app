@@ -1,3 +1,4 @@
+import java.time.LocalDateTime;
 import java.util.ArrayList;
 
 public class BankAccount {
@@ -17,6 +18,10 @@ public class BankAccount {
         return balance;
     }
 
+    public ArrayList<Transaction> getTransactions() {
+        return transactions;
+    }
+
     public String getAccountNumber() {
         return accountNumber;
     }
@@ -28,6 +33,23 @@ public class BankAccount {
     }
 
     public void deposit(double amount){
+        if (amount <= 0){
+            throw new IllegalArgumentException("Amount must be greater than 0.");
+        }
 
+        this.balance += amount;
+
+        transactions.add(new Transaction(TransactionType.DEPOSIT, amount));
+    }
+
+    public void withdraw(double amount){
+        if (amount <= 0){
+            throw new IllegalArgumentException("INVALID_AMOUNT");
+        }else if(amount > this.balance){
+            throw new IllegalArgumentException("INSUFFICIENT_BALANCE");
+        }
+
+        this.balance -= amount;
+        transactions.add(new Transaction(TransactionType.WITHDRAW, amount));
     }
 }

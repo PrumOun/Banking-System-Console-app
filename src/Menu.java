@@ -47,11 +47,53 @@ public class Menu {
     }
 
     private void depositMoney() {
-        System.out.println("Deposit Money selected.");
+        try {
+            String accountNumber = InputHelper.readNonEmptyString("Enter account number: ");
+            BankAccount account = Bank.findAccountByNumber(accountNumber);
+
+            double amount = InputHelper.readPositiveDouble("Enter deposit amount: ");
+            account.deposit(amount);
+
+            System.out.println("Deposit successful!");
+            System.out.println("New Balance: $" + account.getBalance());
+        }catch (Exception e){
+            System.out.println("Error: " + e.getMessage());
+        }
     }
 
     private void withdrawMoney() {
-        System.out.println("Withdraw Money selected.");
+        try{
+            String accountNumber = InputHelper.readNonEmptyString("Enter account number: ");
+            BankAccount account = Bank.findAccountByNumber(accountNumber);
+
+            while (true){
+                double amount = InputHelper.readPositiveDouble("Enter withdraw amount: ");
+                try{
+                    account.withdraw(amount);
+
+                    System.out.println("Withdraw successful!");
+                    System.out.println("New Balance: $" + account.getBalance());
+                    break;
+                }catch (IllegalArgumentException e){
+                    if (e.getMessage().equals("INSUFFICIENT_BALANCE")) {
+
+                        System.out.println("Insufficient balance.");
+                        System.out.println("Your current balance: $" + account.getBalance());
+                        System.out.println("Please enter a smaller amount.");
+
+                    } else if (e.getMessage().equals("INVALID_AMOUNT")) {
+
+                        System.out.println("Amount must be greater than 0.");
+
+                    } else {
+                        System.out.println("Error: " + e.getMessage());
+                        break;
+                    }
+                }
+            }
+        } catch (Exception e) {
+            System.out.println("Error: " + e.getMessage());
+        }
     }
 
     private void checkBalance() {
