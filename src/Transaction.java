@@ -12,18 +12,6 @@ public class Transaction {
         this.dateTime = LocalDateTime.now();
     }
 
-    public TransactionType getType() {
-        return type;
-    }
-
-    public LocalDateTime getDateTime() {
-        return dateTime;
-    }
-
-    public double getAmount() {
-        return amount;
-    }
-
     @Override
     public String toString() {
         DateTimeFormatter formatter =

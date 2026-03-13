@@ -107,6 +107,20 @@ public class Menu {
     }
 
     private void viewTransactionsHistory() {
-        System.out.println("View Transaction History selected.");
+        try{
+            String accountNumber = InputHelper.readNonEmptyString("Enter account number: ");
+            BankAccount account = Bank.findAccountByNumber(accountNumber);
+
+            System.out.println("\n====== Transaction History ======");
+            if (account.getTransactions().isEmpty()){
+                System.out.println("No transactions found.");
+                return;
+            }
+            for (Transaction t : account.getTransactions()) {
+                System.out.println(t);
+            }
+        } catch (IllegalArgumentException e) {
+            System.out.println("Error: " + e.getMessage());
+        }
     }
 }
